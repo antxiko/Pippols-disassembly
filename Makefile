@@ -132,7 +132,6 @@ web: imagenes
 	rm -rf work/_site
 	$(JEKYLL) build -s docs -d work/_site
 	python3 tools/check_enlaces.py work/_site
-	@touch docs/.nojekyll
 
 # Lo que cuesta el scroll, medido en openMSX (hace falta tenerlo instalado).
 medir: $(ROM)

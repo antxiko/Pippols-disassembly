@@ -246,13 +246,7 @@ class TestScroll(unittest.TestCase):
 class TestWeb(unittest.TestCase):
     """La web es bilingue y se genera: lo que se vigila es que no se separe."""
 
-    PAGINAS = [("GETTING-STARTED.md", "EMPEZAR.md"),
-               ("THE-GAME.md", "EL-JUEGO.md"),
-               ("THE-CARTRIDGE.md", "EL-CARTUCHO.md"),
-               ("THE-CODE.md", "EL-CODIGO.md"),
-               ("THE-PIXEL-SCROLL.md", "EL-SCROLL-AL-PIXEL.md"),
-               ("FINDINGS.md", "HALLAZGOS.md"),
-               ("OPEN-QUESTIONS.md", "PREGUNTAS-ABIERTAS.md")]
+    PAGINAS = [('THE-GAME.md', 'EL-JUEGO.md'), ('THE-PICTURES.md', 'LAS-IMAGENES.md'), ('THE-MUSIC.md', 'LA-MUSICA.md'), ('CURIOSITIES.md', 'CURIOSIDADES.md'), ('UNDER-THE-HOOD.md', 'POR-DENTRO.md'), ('THE-PIXEL-SCROLL.md', 'EL-SCROLL-AL-PIXEL.md')]
 
     def test_cada_pagina_tiene_su_pareja_en_el_otro_idioma(self):
         """Una pagina en un solo idioma deja media web coja."""
@@ -280,7 +274,7 @@ class TestWeb(unittest.TestCase):
 
     def test_las_herramientas_de_la_web_no_hablan_de_otro_juego(self):
         """El texto de la portada viaja dentro de make_web.py y md2html.py."""
-        for fn in ("make_web.py", "md2html.py"):
+        for fn in ("contenido_web.py", "contenido_web.py"):
             with open(os.path.join(RAIZ, "tools", fn), encoding="utf-8") as f:
                 texto = f.read()
             for juego in OTROS_JUEGOS:
@@ -289,7 +283,7 @@ class TestWeb(unittest.TestCase):
 
     def test_la_portada_publica_las_cifras_del_arbol(self):
         """Las cifras de la portada son las que cuenta make sanity."""
-        with open(os.path.join(RAIZ, "tools", "make_web.py"),
+        with open(os.path.join(RAIZ, "tools", "contenido_web.py"),
                   encoding="utf-8") as f:
             texto = f.read()
         self.assertIn("CODIGO = 9099", texto)
